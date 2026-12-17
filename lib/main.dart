@@ -8,11 +8,11 @@ import 'package:url_launcher/url_launcher.dart';
 
 // ======================= EDIT YOUR DETAILS HERE =======================
 const name = 'Patrick Mtomwa';
-const firstName = 'Patrick';
+const firstName = 'Patrick Mtomwa';
 const email = 'Patrick.Mtomwa.dev@gmail.com';
 const githubUrl = 'https://github.com/patrickmtomwa-dev';
-const linkedinUrl = ''; // e.g. https://www.linkedin.com/in/your-name  (empty = hidden)
-const profileImageUrl = ''; // paste a photo URL, or leave empty for initials
+const linkedinUrl = 'https://www.linkedin.com/in/patrick-mtomwa'; // e.g. https://www.linkedin.com/in/your-name  (empty = hidden)
+const profileImageUrl = 'assets/projects/profileImage.png'; // paste a photo URL, or leave empty for initials
 const openToWork = true;
 
 // CV: put your PDF in  web/cv/  and set the file name here (empty = button hidden).
