@@ -18,7 +18,7 @@ jobs:
         with:
           channel: stable
       - run: flutter pub get
-      - run: flutter build web --release --base-href "patrickmtomwa-dev.github.io"
+      - run: flutter build web --release --base-href "/portfolio/"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
