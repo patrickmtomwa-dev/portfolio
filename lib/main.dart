@@ -20,7 +20,7 @@ const cvFile = 'cv/Patrick_Mtomwa_curriculum vitae.pdf';
 
 // Contact form: create a free form at formspree.io, then paste its URL here,
 // e.g. https://formspree.io/f/abcdwxyz   (empty = falls back to the email app).
-const formspreeEndpoint = '';
+const formspreeEndpoint = 'https://formspree.io/f/xyejprzp';
 
 const headline = "Hey, I'm $firstName.\nI build reliable software.";
 const subline = 'Full-stack developer focused on backend systems,\n'
