@@ -17,7 +17,7 @@ const openToWork = true;
 // Profile photo: a file in assets/ (declared in pubspec.yaml), a full https:// URL,
 // or empty for initials. If the file can't be loaded, initials are shown instead.
 // File names are case-sensitive once hosted.
-const profileImageUrl = 'assets/projects/profileImage.png';
+const profileImageUrl = 'assets/projects/profileImage.jpg';
 
 // CV: put your PDF in  web/cv/  and set the file name here (empty = button hidden).
 const cvFile = 'cv/Patrick_Mtomwa_curriculum vitae.pdf';
