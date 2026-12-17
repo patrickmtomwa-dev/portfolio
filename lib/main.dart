@@ -11,15 +11,18 @@ const name = 'Patrick Mtomwa';
 const firstName = 'Patrick Mtomwa';
 const email = 'Patrick.Mtomwa.dev@gmail.com';
 const githubUrl = 'https://github.com/patrickmtomwa-dev';
-const linkedinUrl = 'https://www.linkedin.com/in/patrick-mtomwa'; // e.g. https://www.linkedin.com/in/your-name  (empty = hidden)
-const profileImageUrl = 'assets/projects/profileImage.png'; // paste a photo URL, or leave empty for initials
+const linkedinUrl = 'https://www.linkedin.com/in/patrick-mtomwa'; // empty = hidden
 const openToWork = true;
+
+// Profile photo: a file in assets/ (declared in pubspec.yaml), a full https:// URL,
+// or empty for initials. If the file can't be loaded, initials are shown instead.
+// File names are case-sensitive once hosted.
+const profileImageUrl = 'assets/projects/profileImage.png';
 
 // CV: put your PDF in  web/cv/  and set the file name here (empty = button hidden).
 const cvFile = 'cv/Patrick_Mtomwa_curriculum vitae.pdf';
 
-// Contact form: create a free form at formspree.io, then paste its URL here,
-// e.g. https://formspree.io/f/abcdwxyz   (empty = falls back to the email app).
+// Contact form (formspree.io). Empty = falls back to the visitor's email app.
 const formspreeEndpoint = 'https://formspree.io/f/xyejprzp';
 
 const headline = "Hey, I'm $firstName.\nI build reliable software.";
@@ -29,7 +32,7 @@ const aboutText = 'I am a full-stack developer who enjoys turning complex system
     'simple, dependable products. I work across Flutter, TypeScript and Node.js, '
     'and care about clean code, performance and a great user experience.';
 
-// image: put screenshots in assets/projects/ (or use a full https:// URL).
+// image: screenshots in assets/projects/ (or a full https:// URL).
 // url = code repository, demo = live link (optional).
 const projects = [
   Project(
@@ -139,7 +142,8 @@ Future<void> open(BuildContext context, String url) async {
 }
 
 Future<void> openCv(BuildContext context) async {
-  final ok = await launchUrl(Uri.base.resolve(cvFile), mode: LaunchMode.externalApplication);
+  // encodeFull makes file names with spaces safe in the URL.
+  final ok = await launchUrl(Uri.base.resolve(Uri.encodeFull(cvFile)), mode: LaunchMode.externalApplication);
   if (!ok && context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('CV not available yet.')));
   }
@@ -223,6 +227,9 @@ class _PortfolioState extends State<Portfolio> {
 
   // ---------- Sticky header ----------
   Widget _header(bool wide, EdgeInsets pad) {
+    final title = Text(name.toUpperCase(),
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13, letterSpacing: 0.3));
     return Container(
       decoration: const BoxDecoration(color: bg, border: Border(bottom: BorderSide(color: line))),
       child: Center(
@@ -231,12 +238,7 @@ class _PortfolioState extends State<Portfolio> {
           child: Padding(
             padding: pad.copyWith(top: 6, bottom: 6),
             child: Row(children: [
-              Expanded(
-                flex: wide ? 0 : 1,
-                child: Text(name.toUpperCase(),
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13, letterSpacing: 0.3)),
-              ),
+              if (wide) title else Expanded(child: title),
               if (wide) const Spacer(),
               if (wide)
                 for (final k in _nav)
@@ -326,25 +328,33 @@ class _PortfolioState extends State<Portfolio> {
         : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [side, const SizedBox(height: 28), text]);
   }
 
+  // Works with an asset path or a web URL; falls back to initials if it can't load.
   Widget _avatar(double size) {
     final parts = name.split(' ').where((e) => e.isNotEmpty).toList();
     final letters = parts.length > 1 ? '${parts.first[0]}${parts.last[0]}' : parts.first[0];
+    final initials = Center(
+      child: Text(letters, style: TextStyle(fontSize: size / 3, fontWeight: FontWeight.w600, color: muted)),
+    );
+    Widget err(BuildContext _, Object __, StackTrace? ___) => initials;
+
+    Widget photo() {
+      if (profileImageUrl.isEmpty) return initials;
+      return profileImageUrl.startsWith('http')
+          ? Image.network(profileImageUrl, fit: BoxFit.cover, width: size, height: size, errorBuilder: err)
+          : Image.asset(profileImageUrl, fit: BoxFit.cover, width: size, height: size, errorBuilder: err);
+    }
+
     return Container(
       width: size,
       height: size,
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: imageBg,
         border: Border.all(color: Colors.white, width: 3),
         boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 18, offset: Offset(0, 6))],
-        image: profileImageUrl.isEmpty
-            ? null
-            : DecorationImage(image: NetworkImage(profileImageUrl), fit: BoxFit.cover),
       ),
-      alignment: Alignment.center,
-      child: profileImageUrl.isEmpty
-          ? Text(letters, style: TextStyle(fontSize: size / 3, fontWeight: FontWeight.w600, color: muted))
-          : null,
+      child: photo(),
     );
   }
 
