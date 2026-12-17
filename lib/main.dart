@@ -16,7 +16,7 @@ const profileImageUrl = ''; // paste a photo URL, or leave empty for initials
 const openToWork = true;
 
 // CV: put your PDF in  web/cv/  and set the file name here (empty = button hidden).
-const cvFile = 'cv/Patrick_Mtomwa_CV.pdf';
+const cvFile = 'cv/Patrick_Mtomwa_curriculum vitae.pdf';
 
 // Contact form: create a free form at formspree.io, then paste its URL here,
 // e.g. https://formspree.io/f/abcdwxyz   (empty = falls back to the email app).
